@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><title>Mon programme</title><style>
+body{margin:0;font:16px -apple-system,sans-serif;background:#f6f4f1;color:#1c1b1a;padding:env(safe-area-inset-top) 12px 40px}
+h1{font-size:22px;margin:14px 0 2px}p{margin:4px 0;color:#6b665f}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button{font:inherit;border:1px solid #cfc9c0;background:#fff;color:#1c1b1a;border-radius:20px;padding:8px 14px}
+button.on{background:#1c1b1a;color:#fff}
+.c{background:#fff;border-radius:14px;padding:12px;margin:10px 0}.c.done{background:#e3efe1}
+.h{display:flex;gap:10px;align-items:flex-start}.h input{width:26px;height:26px;flex:none}
+.f{display:flex;gap:8px;margin-top:10px}.f label{flex:1;font-size:12px;color:#6b665f}
+.f input{width:100%;box-sizing:border-box;font-size:16px;padding:8px;border:1px solid #cfc9c0;border-radius:8px}
+small{color:#6b665f}</style></head><body>
+<h1 id="t"></h1><p id="d"></p><nav id="w"></nav><nav id="s"></nav><p id="day"></p><div id="l"></div>
+<p>Échauffement 5 min, puis marche 30 min. Repos le dimanche. Mêmes reps à gauche et à droite.</p>
+<p><b>Stop</b> si douleur au genou, décharge ou fourmillements, et consulte un kiné.</p>
+<nav><button id="x">Copier une sauvegarde</button></nav>
+<script>
+const S={"U1": ["Upper 1 · Lundi", "Dos, biceps, gainage", [{"n": "Rowing assis", "c": "Buste droit, épaules basses", "g": "2-3 × 12", "f": "srw"}, {"n": "Hammer curl", "c": "Coudes collés, 1-2 kg", "g": "2-3 × 12", "f": "srw"}, {"n": "Pallof press", "c": "Bassin face à toi", "g": "2 × 10 / côté", "f": "srw"}, {"n": "Dead bug", "c": "Dos au sol, bras jamais derrière la tête", "g": "2 × 8 / côté", "f": "sr"}, {"n": "Planche sur les coudes", "c": "Genoux au sol au début, bas du dos plat, épaules loin des oreilles", "g": "2 × 15-20 s", "f": "st"}]], "L1": ["Lower 1 · Mardi", "Fessiers, ischios", [{"n": "Hip thrust", "c": "Sans poids ou 8 kg, côtes basses", "g": "2-3 × 12", "f": "srw"}, {"n": "Soulevé de terre semi-tendu", "c": "Haltères légers, dos plat", "g": "2-3 × 12", "f": "srw"}, {"n": "Abduction machine", "c": "Retour lent", "g": "2-3 × 12", "f": "srw"}, {"n": "Clamshell", "c": "Bassin immobile", "g": "2 × 12 / côté", "f": "sr"}]], "U2": ["Upper 2 · Jeudi", "Épaules, triceps, gainage", [{"n": "Reverse fly", "c": "Léger, épaules basses", "g": "2-3 × 12", "f": "srw"}, {"n": "Élévations latérales", "c": "Assise, sans poids, sous les épaules", "g": "2-3 × 12", "f": "sr"}, {"n": "Kickback triceps", "c": "2 kg maximum", "g": "2-3 × 12 / côté", "f": "srw"}, {"n": "Bird dog", "c": "Coussin sous les genoux, bassin stable", "g": "2 × 8 / côté", "f": "sr"}, {"n": "Planche latérale sur les genoux", "c": "Coude sous l'épaule, coussin sous le genou. Stop si le genou gêne", "g": "2 × 10-20 s / côté", "f": "st"}]], "L2": ["Lower 2 · Vendredi", "Cuisses, genoux, chevilles", [{"n": "Presse à 2 jambes", "c": "60-70° maximum, genoux dans l'axe", "g": "2-3 × 12", "f": "srw"}, {"n": "Leg curl", "c": "Deux jambes, retour lent", "g": "2-3 × 12", "f": "srw"}, {"n": "Glute bridge élastique", "c": "Hanches à niveau", "g": "2 × 12", "f": "sr"}, {"n": "Single leg raise", "c": "Allongée, l'autre genou plié, bas du dos plat", "g": "2 × 10 / côté", "f": "sr"}, {"n": "Mollets debout", "c": "Deux pieds, descente 3 s", "g": "2 × 12-15", "f": "srw"}]], "M": ["Mobilité · Mercredi et samedi", "Tension légère, 3/10 maximum", [{"n": "Chin tucks", "c": "Double menton, sans forcer", "g": "2 × 8", "f": "sr"}, {"n": "Wall angels assise", "c": "Bras sous les épaules", "g": "2 × 8", "f": "sr"}, {"n": "Livre ouvert", "c": "Genoux collés", "g": "8 / côté", "f": "r"}, {"n": "Ouverture de poitrine à la porte", "c": "Coudes sous les épaules", "g": "2 × 30 s", "f": "st"}, {"n": "Extension sur serviette roulée", "c": "Serviette sous les omoplates", "g": "1 min", "f": "t"}, {"n": "Chat-vache", "c": "Coussin sous les genoux", "g": "8 reps", "f": "r"}, {"n": "Reset bassin 90/90", "c": "Pieds au mur, expiration longue", "g": "2 × 5 respirations", "f": "sr"}, {"n": "Bascule du bassin", "c": "Lentement", "g": "2 × 12", "f": "sr"}, {"n": "Fléchisseurs de hanche à genou", "c": "Coussin, sans fente profonde", "g": "2 × 30 s / côté", "f": "st"}, {"n": "Étirement fessier assise", "c": "Dos droit, pieds au sol", "g": "2 × 30 s", "f": "st"}, {"n": "Ischios avec sangle", "c": "Genou souple", "g": "2 × 30 s / côté", "f": "st"}, {"n": "Contraction du quadriceps", "c": "Serviette sous le genou, 5 s", "g": "10 / jambe", "f": "r"}, {"n": "Mollet au mur", "c": "Talon au sol, genou dans l'axe", "g": "2 × 30 s / jambe", "f": "st"}, {"n": "Balle sous le pied", "c": "Assise", "g": "1 min / pied", "f": "t"}, {"n": "Pied court et équilibre", "c": "Près d'un mur", "g": "2 × 30 s / jambe", "f": "st"}]], "Q": ["Quotidien", "5 à 7 min", [{"n": "Chin tucks", "c": "Tête en arrière, menton rentré", "g": "2 × 8", "f": "sr"}, {"n": "Wall angels assise", "c": "Bras sous les épaules", "g": "2 × 8", "f": "sr"}, {"n": "Reset bassin 90/90", "c": "Expiration longue", "g": "2 × 5 respirations", "f": "sr"}, {"n": "Stomach vacuum", "c": "Sans bloquer la respiration", "g": "3 × 10-20 s", "f": "st"}, {"n": "Pied court et équilibre", "c": "Près d'un mur", "g": "2 × 30 s / jambe", "f": "st"}]]};let D={};try{D=JSON.parse(localStorage.getItem('prog'))||{}}catch(e){}
+let w=D.w||1,s='U1',day=new Date().toLocaleDateString('fr-CA');
+const save=()=>{try{localStorage.setItem('prog',JSON.stringify(D))}catch(e){alert('Sauvegarde impossible')}};
+const el=(t,a={})=>Object.assign(document.createElement(t),a);
+const N={s:'Séries',r:'Reps',w:'Poids (kg)',t:'Secondes'};
+function draw(){
+ const [title,desc,ex]=S[s];t.textContent=title;d.textContent=desc;
+ const W=document.getElementById('w');W.innerHTML='';
+ if(s!='Q')[1,2,3,4].forEach(i=>W.append(el('button',{textContent:'Sem. '+i,className:i==w?'on':'',onclick(){w=D.w=i;save();draw()}})));
+ const nav=document.getElementById('s');nav.innerHTML='';
+ Object.keys(S).forEach(k=>nav.append(el('button',{textContent:{U1:'Upper 1',L1:'Lower 1',U2:'Upper 2',L2:'Lower 2',M:'Mobilité',Q:'Quotidien'}[k],className:k==s?'on':'',onclick(){s=k;draw()}})));
+ document.getElementById('day').textContent=s=='Q'?'Aujourd\'hui : '+day:s=='M'?'Deux passages par semaine : coche au 1er, décoche avant le 2e.':'';
+ l.innerHTML='';
+ ex.forEach(e=>{const key=[s=='Q'?day:w,s,e.n].join('|'),v=D[key]||(D[key]={});
+  const c=el('div',{className:'c'+(v.ok?' done':'')}),h=el('label',{className:'h'}),box=el('input',{type:'checkbox',checked:!!v.ok});
+  box.onchange=()=>{v.ok=box.checked;c.classList.toggle('done',v.ok);save()};
+  const txt=el('div');txt.append(el('b',{textContent:e.n}),el('br'),el('small',{textContent:e.g+' · '+e.c}));h.append(box,txt);
+  const f=el('div',{className:'f'});[...e.f].forEach(k=>{const lab=el('label',{textContent:N[k]}),i=el('input',{inputMode:'decimal',value:v[k]||''});
+   i.oninput=()=>{v[k]=i.value;save()};lab.append(i);f.append(lab)});
+  c.append(h,f);l.append(c)})}
+x.onclick=()=>navigator.clipboard.writeText(JSON.stringify(D)).then(()=>alert('Copié : colle-le dans Notes'));
+draw();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>

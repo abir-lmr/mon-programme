@@ -1,41 +1,82 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><title>Mon programme</title><style>
-body{margin:0;font:16px -apple-system,sans-serif;background:#f6f4f1;color:#1c1b1a;padding:env(safe-area-inset-top) 12px 40px}
-h1{font-size:22px;margin:14px 0 2px}p{margin:4px 0;color:#6b665f}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-button{font:inherit;border:1px solid #cfc9c0;background:#fff;color:#1c1b1a;border-radius:20px;padding:8px 14px}
-button.on{background:#1c1b1a;color:#fff}
-.c{background:#fff;border-radius:14px;padding:12px;margin:10px 0}.c.done{background:#e3efe1}
-.h{display:flex;gap:10px;align-items:flex-start}.h input{width:26px;height:26px;flex:none}
-.f{display:flex;gap:8px;margin-top:10px}.f label{flex:1;font-size:12px;color:#6b665f}
-.f input{width:100%;box-sizing:border-box;font-size:16px;padding:8px;border:1px solid #cfc9c0;border-radius:8px}
-small{color:#6b665f}</style></head><body>
-<h1 id="t"></h1><p id="d"></p><nav id="w"></nav><nav id="s"></nav><p id="day"></p><div id="l"></div>
-<p>Échauffement 5 min, puis marche 30 min. Repos le dimanche. Mêmes reps à gauche et à droite.</p>
-<p><b>Stop</b> si douleur au genou, décharge ou fourmillements, et consulte un kiné.</p>
-<nav><button id="x">Copier une sauvegarde</button></nav>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#FDFCFA"><title>Mon programme</title><style>
+:root{--bg:#FDFCFA;--card:#EFECE6;--ink:#1A1A1A;--tx:#222;--br:#9E7B56;--ol:#7A7D4D;--mu:#77726A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0 auto;max-width:560px;background:var(--bg);color:var(--tx);font:15px -apple-system,sans-serif;padding:env(safe-area-inset-top) 18px calc(96px + env(safe-area-inset-bottom))}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer;padding:0}
+.brand{font:italic 26px Didot,"Bodoni 72",Georgia,serif;padding:14px 0 6px}
+h1,h2,.cond{font-family:"Avenir Next Condensed","Futura","Arial Narrow",sans-serif;text-transform:uppercase;font-weight:700;margin:0}
+h1{font-size:28px;margin-top:10px}h2{font-size:20px;margin:24px 0 10px}p{margin:2px 0;color:var(--mu)}
+.pills{display:flex;justify-content:space-between;margin:14px 0}.pills button{text-align:center;font-size:11px;color:var(--mu)}
+.pills i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--card);font-style:normal;font-size:15px;color:var(--tx);margin-top:6px}
+.pills .on i{background:var(--ink);color:var(--bg)}
+.gauge{background:var(--card);border-radius:22px;padding:18px;display:grid;grid-template-columns:1fr 150px 1fr;align-items:center;text-align:center}
+.gauge b{display:block;font:700 24px "Avenir Next Condensed","Arial Narrow",sans-serif}.gauge small{color:var(--mu)}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center}.ring div{width:132px;height:132px;border-radius:50%;background:var(--card);display:grid;place-content:center}
+.ring b{font-size:34px}
+.ed{display:block;position:relative;width:100%;text-align:left;border-radius:22px;padding:18px;margin:12px 0;min-height:190px;color:#FDFCFA;overflow:hidden}
+.ed:after{content:attr(data-l);position:absolute;right:-6px;top:-34px;font:italic 170px Didot,Georgia,serif;opacity:.13}
+.ed .in{position:absolute;left:18px;right:18px;bottom:16px}.ed .cond{font-size:30px}
+.badge{display:inline-block;background:#ffffff26;border-radius:30px;padding:5px 12px;font-size:12px}.badge.on{background:var(--br);float:right;position:relative;z-index:1}
+.bar{height:3px;background:#ffffff45;margin-top:10px}.bar i{display:block;height:100%;background:#FDFCFA}
+.row{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin:12px 0}
+.thumb{flex:none;width:96px;height:72px;border-radius:14px;color:#FDFCFA;display:grid;place-items:center;font:italic 30px Didot,Georgia,serif}
+.row .m{flex:1}.row small{color:var(--br)}.row b{display:block}.o{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid #c8c2b8;display:grid;place-items:center}
+.o.ok{background:var(--ol);border-color:var(--ol);color:#fff}
+.c{background:var(--card);border-radius:18px;padding:14px;margin:10px 0}.c.done{background:#E6E6DA}
+.h{display:flex;gap:12px;align-items:flex-start}.h input{appearance:none;width:26px;height:26px;flex:none;margin:0;border:1.5px solid #bdb6aa;border-radius:50%;background:var(--bg)}
+.h input:checked{background:var(--ol);border-color:var(--ol)}.h input:checked:after{content:"✓";display:block;color:#fff;text-align:center;line-height:23px}
+.h small{color:var(--mu)}.f{display:flex;gap:8px;margin-top:12px}.f label{flex:1;font-size:11px;color:var(--mu)}
+.f input{width:100%;margin-top:4px;border:0;border-radius:12px;background:var(--bg);padding:10px;text-align:center;font-size:17px;color:var(--tx)}
+.cta{width:100%;background:var(--ink);color:var(--bg);border-radius:30px;padding:15px;margin-top:16px;font-weight:600}
+.seg{display:flex;gap:4px;margin:14px 0}.seg button{flex:1;text-align:center;font-size:12px;color:var(--mu)}.seg button:before{content:"";display:block;height:3px;background:var(--card);margin-bottom:6px}.seg .on{color:var(--br)}.seg .on:before{background:var(--br)}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--card);display:flex;justify-content:center;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.tabs button{width:25%;max-width:130px;font-size:11px;color:var(--mu)}.tabs svg{display:block;margin:0 auto 3px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tabs .on{color:var(--ink);font-weight:700}
+</style></head><body><main id="m"></main><nav class="tabs" id="tabs"></nav>
 <script>
 const S={"U1": ["Upper 1 · Lundi", "Dos, biceps, gainage", [{"n": "Rowing assis", "c": "Buste droit, épaules basses", "g": "2-3 × 12", "f": "srw"}, {"n": "Hammer curl", "c": "Coudes collés, 1-2 kg", "g": "2-3 × 12", "f": "srw"}, {"n": "Pallof press", "c": "Bassin face à toi", "g": "2 × 10 / côté", "f": "srw"}, {"n": "Dead bug", "c": "Dos au sol, bras jamais derrière la tête", "g": "2 × 8 / côté", "f": "sr"}, {"n": "Planche sur les coudes", "c": "Genoux au sol au début, bas du dos plat, épaules loin des oreilles", "g": "2 × 15-20 s", "f": "st"}]], "L1": ["Lower 1 · Mardi", "Fessiers, ischios", [{"n": "Hip thrust", "c": "Sans poids ou 8 kg, côtes basses", "g": "2-3 × 12", "f": "srw"}, {"n": "Soulevé de terre semi-tendu", "c": "Haltères légers, dos plat", "g": "2-3 × 12", "f": "srw"}, {"n": "Abduction machine", "c": "Retour lent", "g": "2-3 × 12", "f": "srw"}, {"n": "Clamshell", "c": "Bassin immobile", "g": "2 × 12 / côté", "f": "sr"}]], "U2": ["Upper 2 · Jeudi", "Épaules, triceps, gainage", [{"n": "Reverse fly", "c": "Léger, épaules basses", "g": "2-3 × 12", "f": "srw"}, {"n": "Élévations latérales", "c": "Assise, sans poids, sous les épaules", "g": "2-3 × 12", "f": "sr"}, {"n": "Kickback triceps", "c": "2 kg maximum", "g": "2-3 × 12 / côté", "f": "srw"}, {"n": "Bird dog", "c": "Coussin sous les genoux, bassin stable", "g": "2 × 8 / côté", "f": "sr"}, {"n": "Planche latérale sur les genoux", "c": "Coude sous l'épaule, coussin sous le genou. Stop si le genou gêne", "g": "2 × 10-20 s / côté", "f": "st"}]], "L2": ["Lower 2 · Vendredi", "Cuisses, genoux, chevilles", [{"n": "Presse à 2 jambes", "c": "60-70° maximum, genoux dans l'axe", "g": "2-3 × 12", "f": "srw"}, {"n": "Leg curl", "c": "Deux jambes, retour lent", "g": "2-3 × 12", "f": "srw"}, {"n": "Glute bridge élastique", "c": "Hanches à niveau", "g": "2 × 12", "f": "sr"}, {"n": "Single leg raise", "c": "Allongée, l'autre genou plié, bas du dos plat", "g": "2 × 10 / côté", "f": "sr"}, {"n": "Mollets debout", "c": "Deux pieds, descente 3 s", "g": "2 × 12-15", "f": "srw"}]], "M": ["Mobilité · Mercredi et samedi", "Tension légère, 3/10 maximum", [{"n": "Chin tucks", "c": "Double menton, sans forcer", "g": "2 × 8", "f": "sr"}, {"n": "Wall angels assise", "c": "Bras sous les épaules", "g": "2 × 8", "f": "sr"}, {"n": "Livre ouvert", "c": "Genoux collés", "g": "8 / côté", "f": "r"}, {"n": "Ouverture de poitrine à la porte", "c": "Coudes sous les épaules", "g": "2 × 30 s", "f": "st"}, {"n": "Extension sur serviette roulée", "c": "Serviette sous les omoplates", "g": "1 min", "f": "t"}, {"n": "Chat-vache", "c": "Coussin sous les genoux", "g": "8 reps", "f": "r"}, {"n": "Reset bassin 90/90", "c": "Pieds au mur, expiration longue", "g": "2 × 5 respirations", "f": "sr"}, {"n": "Bascule du bassin", "c": "Lentement", "g": "2 × 12", "f": "sr"}, {"n": "Fléchisseurs de hanche à genou", "c": "Coussin, sans fente profonde", "g": "2 × 30 s / côté", "f": "st"}, {"n": "Étirement fessier assise", "c": "Dos droit, pieds au sol", "g": "2 × 30 s", "f": "st"}, {"n": "Ischios avec sangle", "c": "Genou souple", "g": "2 × 30 s / côté", "f": "st"}, {"n": "Contraction du quadriceps", "c": "Serviette sous le genou, 5 s", "g": "10 / jambe", "f": "r"}, {"n": "Mollet au mur", "c": "Talon au sol, genou dans l'axe", "g": "2 × 30 s / jambe", "f": "st"}, {"n": "Balle sous le pied", "c": "Assise", "g": "1 min / pied", "f": "t"}, {"n": "Pied court et équilibre", "c": "Près d'un mur", "g": "2 × 30 s / jambe", "f": "st"}]], "Q": ["Quotidien", "5 à 7 min", [{"n": "Chin tucks", "c": "Tête en arrière, menton rentré", "g": "2 × 8", "f": "sr"}, {"n": "Wall angels assise", "c": "Bras sous les épaules", "g": "2 × 8", "f": "sr"}, {"n": "Reset bassin 90/90", "c": "Expiration longue", "g": "2 × 5 respirations", "f": "sr"}, {"n": "Stomach vacuum", "c": "Sans bloquer la respiration", "g": "3 × 10-20 s", "f": "st"}, {"n": "Pied court et équilibre", "c": "Près d'un mur", "g": "2 × 30 s / jambe", "f": "st"}]]};let D={};try{D=JSON.parse(localStorage.getItem('prog'))||{}}catch(e){}
-let w=D.w||1,s='U1',day=new Date().toLocaleDateString('fr-CA');
+let w=D.w||1,s=null,tab='home';
+const now=new Date(),day=now.toLocaleDateString('fr-CA'),today=(now.getDay()+6)%7;let sel=today;
+const PLAN=['U1','L1','M','U2','L2','M',null];
+const G={U1:['#8d7a66','#2b2521'],L1:['#7A7D4D','#25271a'],U2:['#9E7B56','#35261a'],L2:['#5d5b57','#161616'],M:['#a39b8b','#3d392f'],Q:['#85705a','#1f1a16']};
+const L={U1:'U',L1:'L',U2:'U',L2:'L',M:'M',Q:'Q'};
+const ICON={home:'<path d="M4 11l8-7 8 7v9H4z"/>',work:'<path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/>',mob:'<circle cx="12" cy="5" r="2"/><path d="M4 11l8-2 8 2M12 9v5M6 20l6-6 6 6"/>',prog:'<path d="M5 20v-7M12 20V4M19 20v-11"/>'};
+const $=(t,a={},h)=>{const e=Object.assign(document.createElement(t),a);if(h!=null)e.innerHTML=h;return e};
 const save=()=>{try{localStorage.setItem('prog',JSON.stringify(D))}catch(e){alert('Sauvegarde impossible')}};
-const el=(t,a={})=>Object.assign(document.createElement(t),a);
-const N={s:'Séries',r:'Reps',w:'Poids (kg)',t:'Secondes'};
-function draw(){
- const [title,desc,ex]=S[s];t.textContent=title;d.textContent=desc;
- const W=document.getElementById('w');W.innerHTML='';
- if(s!='Q')[1,2,3,4].forEach(i=>W.append(el('button',{textContent:'Sem. '+i,className:i==w?'on':'',onclick(){w=D.w=i;save();draw()}})));
- const nav=document.getElementById('s');nav.innerHTML='';
- Object.keys(S).forEach(k=>nav.append(el('button',{textContent:{U1:'Upper 1',L1:'Lower 1',U2:'Upper 2',L2:'Lower 2',M:'Mobilité',Q:'Quotidien'}[k],className:k==s?'on':'',onclick(){s=k;draw()}})));
- document.getElementById('day').textContent=s=='Q'?'Aujourd\'hui : '+day:s=='M'?'Deux passages par semaine : coche au 1er, décoche avant le 2e.':'';
- l.innerHTML='';
- ex.forEach(e=>{const key=[s=='Q'?day:w,s,e.n].join('|'),v=D[key]||(D[key]={});
-  const c=el('div',{className:'c'+(v.ok?' done':'')}),h=el('label',{className:'h'}),box=el('input',{type:'checkbox',checked:!!v.ok});
-  box.onchange=()=>{v.ok=box.checked;c.classList.toggle('done',v.ok);save()};
-  const txt=el('div');txt.append(el('b',{textContent:e.n}),el('br'),el('small',{textContent:e.g+' · '+e.c}));h.append(box,txt);
-  const f=el('div',{className:'f'});[...e.f].forEach(k=>{const lab=el('label',{textContent:N[k]}),i=el('input',{inputMode:'decimal',value:v[k]||''});
-   i.oninput=()=>{v[k]=i.value;save()};lab.append(i);f.append(lab)});
-  c.append(h,f);l.append(c)})}
-x.onclick=()=>navigator.clipboard.writeText(JSON.stringify(D)).then(()=>alert('Copié : colle-le dans Notes'));
+const key=(k,n)=>[k=='Q'?day:w,k,n].join('|');
+const count=k=>S[k][2].filter(e=>D[key(k,e.n)]?.ok).length;
+const pct=k=>Math.round(100*count(k)/S[k][2].length);
+const grad=k=>`linear-gradient(155deg,${G[k][0]},${G[k][1]})`;
+const name=k=>S[k][0].split(' · ')[0];
+const go=k=>{s=k;draw();scrollTo(0,0)};
+const ring=(p,label)=>`<div class="ring" style="background:conic-gradient(var(--br) ${p}%,#d9d4ca 0)"><div><b>${p}%</b><small>${label}</small></div></div>`;
+function card(k){const b=$('button',{className:'ed',onclick:()=>go(k)},`<span class="badge">${S[k][2].length} exercices</span>${count(k)?`<span class="badge on">${pct(k)==100?'Terminé':'En cours'}</span>`:''}<div class="in"><div class="cond">${name(k)}</div><div>${S[k][1]}</div><div class="bar"><i style="width:${pct(k)}%"></i></div></div>`);b.style.background=grad(k);b.dataset.l=L[k];return b}
+function row(k,when){const b=$('button',{className:'row',onclick:()=>go(k)},`<span class="thumb" style="background:${grad(k)}">${L[k]}</span><span class="m"><small>${when}</small><b>${name(k)}</b><p>${S[k][1]}</p></span><span class="o${pct(k)==100?' ok':''}">${pct(k)==100?'✓':''}</span>`);return b}
+function weeks(){const n=$('div',{className:'seg'});[1,2,3,4].forEach(i=>n.append($('button',{className:i==w?'on':'',onclick(){w=D.w=i;save();draw()}},'Semaine '+i)));return n}
+function home(){const names=['L','M','M','J','V','S','D'],p=$('div',{className:'pills'});
+ names.forEach((x,i)=>{const d=new Date(now);d.setDate(now.getDate()-today+i);p.append($('button',{className:i==sel?'on':'',onclick(){sel=i;draw()}},`${x}<i>${d.getDate()}</i>`))});
+ m.append($('div',{className:'brand'},'mon programme'),$('h1',{},'Hello'),p);
+ const k=PLAN[sel],ref=k||'Q';
+ m.append($('div',{className:'gauge'},`<div><b>${count(ref)}</b><small>faits</small></div>${ring(pct(ref),k?name(k):'Quotidien')}<div><b>${S[ref][2].length-count(ref)}</b><small>restants</small></div>`));
+ m.append($('h2',{},sel==today?"Aujourd'hui":'Au programme'));
+ if(k){m.append(card(k))}else m.append($('p',{},'Repos. Garde seulement ta routine quotidienne.'));
+ m.append(row('Q','Chaque jour'))}
+function work(){m.append($('h1',{},'Séances'),$('p',{},'Déroulé du programme'),weeks(),...['U1','L1','U2','L2'].map(card))}
+function mob(){m.append($('h1',{},'Mobilité'),$('p',{},'Tension légère, sans forcer'),weeks(),card('M'),card('Q'))}
+function prog(){m.append($('h1',{},'Suivi'),weeks());const keys=['U1','L1','U2','L2','M'],a=keys.reduce((t,k)=>t+count(k),0),b=keys.reduce((t,k)=>t+S[k][2].length,0);
+ m.append($('div',{className:'gauge'},`<div><b>${a}</b><small>faits</small></div>${ring(Math.round(100*a/b),'Semaine '+w)}<div><b>${b-a}</b><small>restants</small></div>`),$('h2',{},'Détail'),...['U1','L1','M','U2','L2'].map(k=>row(k,count(k)+' / '+S[k][2].length)),
+ $('button',{className:'cta',onclick(){navigator.clipboard.writeText(JSON.stringify(D)).then(()=>alert('Copié : colle-le dans Notes'))}},'Copier une sauvegarde'))}
+function session(){const N={s:'Séries',r:'Reps',w:'Poids (kg)',t:'Secondes'},[t,d,ex]=S[s];
+ m.append($('button',{onclick:()=>go(null)},'<p>‹ Retour</p>'));const hero=$('div',{className:'ed'});hero.style.background=grad(s);hero.dataset.l=L[s];
+ const head=()=>hero.innerHTML=`<span class="badge">${count(s)} / ${ex.length}</span><div class="in"><div class="cond">${name(s)}</div><div>${d}</div><div class="bar"><i style="width:${pct(s)}%"></i></div></div>`;head();m.append(hero);if(s!='Q')m.append(weeks());
+ ex.forEach(e=>{const k=key(s,e.n),v=D[k]||(D[k]={}),c=$('div',{className:'c'+(v.ok?' done':'')}),h=$('label',{className:'h'}),box=$('input',{type:'checkbox',checked:!!v.ok});
+  box.onchange=()=>{v.ok=box.checked;c.classList.toggle('done',v.ok);save();head()};
+  h.append(box,$('div',{},`<b>${e.n}</b><br><small>${e.g} · ${e.c}</small>`));const f=$('div',{className:'f'});
+  [...e.f].forEach(q=>{const lab=$('label',{},N[q]),i=$('input',{inputMode:'decimal',value:v[q]||''});i.oninput=()=>{v[q]=i.value;save()};lab.append(i);f.append(lab)});c.append(h,f);m.append(c)});
+ m.append($('p',{},'Échauffement 5 min, puis marche 30 min. Mêmes reps à gauche et à droite. <b>Stop</b> si douleur au genou, décharge ou fourmillements, et consulte un kiné.'),$('button',{className:'cta',onclick:()=>go(null)},'Terminer'))}
+function draw(){m.innerHTML='';s?session():({home,work,mob,prog})[tab]();tabs.innerHTML='';
+ [['home','Accueil'],['work','Séances'],['mob','Mobilité'],['prog','Suivi']].forEach(([k,t])=>tabs.append($('button',{className:k==tab?'on':'',onclick(){tab=k;go(null)}},`<svg viewBox="0 0 24 24">${ICON[k]}</svg>${t}`)))}
 draw();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
